@@ -206,12 +206,12 @@ export function Academics({ childId }: AcademicsProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl md:text-3xl font-semibold text-neutral-900 dark:text-white">Academics</h1>
-        <p className="text-neutral-600 dark:text-neutral-500 mt-1">Track your child's academic progress</p>
+        <h1 className="text-2xl font-semibold md:text-3xl text-neutral-900 dark:text-white">Academics</h1>
+        <p className="mt-1 text-neutral-600 dark:text-neutral-500">Track your child's academic progress</p>
       </div>
 
       {/* Tabs */}
-      <div className="bg-white dark:bg-neutral-800 rounded-2xl shadow-sm border border-neutral-200 dark:border-neutral-700 p-2">
+      <div className="p-2 bg-white border shadow-sm dark:bg-neutral-800 rounded-2xl border-neutral-200 dark:border-neutral-700">
         <div className="flex gap-2 overflow-x-auto">
           {tabs.map((tab) => (
             <button
@@ -231,18 +231,18 @@ export function Academics({ childId }: AcademicsProps) {
 
       {/* Content */}
       {activeTab === 'subjects' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {subjects.map((subject) => (
-            <div key={subject.id} className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-sm border border-neutral-200 dark:border-neutral-700">
+            <div key={subject.id} className="p-6 bg-white border shadow-sm dark:bg-neutral-800 rounded-2xl border-neutral-200 dark:border-neutral-700">
               <div className="flex items-start gap-4">
                 <img 
                   src={subject.avatar} 
                   alt={subject.teacher}
-                  className="w-16 h-16 rounded-full object-cover"
+                  className="object-cover w-16 h-16 rounded-full"
                 />
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">{subject.name}</h3>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-500 mt-1">{subject.teacher}</p>
+                  <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-500">{subject.teacher}</p>
                   <div className="mt-3 space-y-2">
                     <div className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-500">
                       <Mail className="w-4 h-4" />
@@ -253,12 +253,12 @@ export function Academics({ childId }: AcademicsProps) {
                       <span>{subject.phone}</span>
                     </div>
                   </div>
-                  <div className="mt-4 flex gap-2">
-                    <button className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+                  <div className="flex gap-2 mt-4">
+                    <button className="flex items-center justify-center flex-1 gap-2 px-4 py-2 text-sm font-medium text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700">
                       <MessageSquare className="w-4 h-4" />
                       Message
                     </button>
-                    <button className="px-4 py-2 border border-neutral-200 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 rounded-lg text-sm font-medium hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-colors">
+                    <button className="px-4 py-2 text-sm font-medium transition-colors border rounded-lg border-neutral-200 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700">
                       View Materials
                     </button>
                   </div>
@@ -272,7 +272,7 @@ export function Academics({ childId }: AcademicsProps) {
       {activeTab === 'homework' && (
         <div className="space-y-4">
           {homework.map((hw) => (
-            <div key={hw.id} className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-sm border border-neutral-200 dark:border-neutral-700">
+            <div key={hw.id} className="p-6 bg-white border shadow-sm dark:bg-neutral-800 rounded-2xl border-neutral-200 dark:border-neutral-700">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3">
@@ -287,16 +287,16 @@ export function Academics({ childId }: AcademicsProps) {
                       {hw.status.charAt(0).toUpperCase() + hw.status.slice(1)}
                     </span>
                   </div>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-500 mt-1">{hw.subject}</p>
-                  <p className="text-sm text-neutral-700 dark:text-neutral-300 mt-3">{hw.description}</p>
+                  <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-500">{hw.subject}</p>
+                  <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300">{hw.description}</p>
                   {hw.attachments && hw.attachments.length > 0 && (
-                    <div className="mt-3 flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center gap-2 mt-3 text-sm text-blue-600 dark:text-blue-400">
                       <FileText className="w-4 h-4" />
                       <span>{hw.attachments.length} attachment(s)</span>
                     </div>
                   )}
                 </div>
-                <div className="text-right ml-4">
+                <div className="ml-4 text-right">
                   <p className="text-sm text-neutral-500 dark:text-neutral-400">Due Date</p>
                   <p className="text-sm font-medium text-neutral-900 dark:text-white">{new Date(hw.dueDate).toLocaleDateString()}</p>
                 </div>
@@ -307,7 +307,7 @@ export function Academics({ childId }: AcademicsProps) {
       )}
 
       {activeTab === 'results' && (
-        <div className="bg-white dark:bg-neutral-800 rounded-2xl shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden">
+        <div className="overflow-hidden bg-white border shadow-sm dark:bg-neutral-800 rounded-2xl border-neutral-200 dark:border-neutral-700">
           <div className="p-6 border-b border-neutral-200 dark:border-neutral-700">
             <div className="flex items-center gap-3">
               <Trophy className="w-6 h-6 text-yellow-500" />
@@ -321,19 +321,19 @@ export function Academics({ childId }: AcademicsProps) {
             <table className="w-full">
               <thead className="bg-neutral-50 dark:bg-neutral-900">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Subject</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Test</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Score</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Grade</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Date</th>
+                  <th className="px-6 py-3 text-xs font-medium tracking-wider text-left uppercase text-neutral-500 dark:text-neutral-400">Subject</th>
+                  <th className="px-6 py-3 text-xs font-medium tracking-wider text-left uppercase text-neutral-500 dark:text-neutral-400">Test</th>
+                  <th className="px-6 py-3 text-xs font-medium tracking-wider text-left uppercase text-neutral-500 dark:text-neutral-400">Score</th>
+                  <th className="px-6 py-3 text-xs font-medium tracking-wider text-left uppercase text-neutral-500 dark:text-neutral-400">Grade</th>
+                  <th className="px-6 py-3 text-xs font-medium tracking-wider text-left uppercase text-neutral-500 dark:text-neutral-400">Date</th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-700">
+              <tbody className="bg-white divide-y dark:bg-neutral-800 divide-neutral-200 dark:divide-neutral-700">
                 {results.map((result, index) => (
                   <tr key={index} className="hover:bg-neutral-50 dark:hover:bg-neutral-700">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900 dark:text-white">{result.subject}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-500">{result.test}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-900 dark:text-white">{result.score}/100</td>
+                    <td className="px-6 py-4 text-sm font-medium whitespace-nowrap text-neutral-900 dark:text-white">{result.subject}</td>
+                    <td className="px-6 py-4 text-sm whitespace-nowrap text-neutral-600 dark:text-neutral-500">{result.test}</td>
+                    <td className="px-6 py-4 text-sm whitespace-nowrap text-neutral-900 dark:text-white">{result.score}/100</td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                         result.score >= 90 
@@ -345,7 +345,7 @@ export function Academics({ childId }: AcademicsProps) {
                         {result.grade}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-500 dark:text-neutral-400">{new Date(result.date).toLocaleDateString()}</td>
+                    <td className="px-6 py-4 text-sm whitespace-nowrap text-neutral-500 dark:text-neutral-400">{new Date(result.date).toLocaleDateString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -357,18 +357,18 @@ export function Academics({ childId }: AcademicsProps) {
       {activeTab === 'materials' && (
         <div className="space-y-4">
           {studyMaterials.map((material) => (
-            <div key={material.id} className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-sm border border-neutral-200 dark:border-neutral-700 flex items-center justify-between">
+            <div key={material.id} className="flex items-center justify-between p-6 bg-white border shadow-sm dark:bg-neutral-800 rounded-2xl border-neutral-200 dark:border-neutral-700">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+                <div className="flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
                   <FileText className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-neutral-900 dark:text-white">{material.title}</h3>
                   <p className="text-sm text-neutral-600 dark:text-neutral-500">{material.subject}</p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Uploaded on {new Date(material.date).toLocaleDateString()}</p>
+                  <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">Uploaded on {new Date(material.date).toLocaleDateString()}</p>
                 </div>
               </div>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center gap-2">
+              <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700">
                 <Download className="w-4 h-4" />
                 Download
               </button>
@@ -379,32 +379,32 @@ export function Academics({ childId }: AcademicsProps) {
 
       {activeTab === 'authors' && (
         <>
-          <div className="bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl p-6 text-white">
+          <div className="p-6 text-white bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl">
             <div className="flex items-center gap-3">
               <Book className="w-8 h-8" />
               <div>
                 <h2 className="text-xl font-semibold">School Authorities</h2>
-                <p className="text-sm opacity-90 mt-1">Meet our dedicated team of educators and administrators</p>
+                <p className="mt-1 text-sm opacity-90">Meet our dedicated team of educators and administrators</p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {schoolAuthorities.map((authority) => (
               <div 
                 key={authority.id} 
                 onClick={() => setSelectedAuthority(authority)}
-                className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-sm border border-neutral-200 dark:border-neutral-700 hover:shadow-md transition-all cursor-pointer"
+                className="p-6 transition-all bg-white border shadow-sm cursor-pointer dark:bg-neutral-800 rounded-2xl border-neutral-200 dark:border-neutral-700 hover:shadow-md"
               >
                 <div className="flex items-start gap-4">
                   <img 
                     src={authority.avatar} 
                     alt={authority.name}
-                    className="w-16 h-16 rounded-full object-cover"
+                    className="object-cover w-16 h-16 rounded-full"
                   />
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">{authority.name}</h3>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-500 mt-1">{authority.position}</p>
+                    <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-500">{authority.position}</p>
                     <span className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-medium ${getDepartmentColor(authority.department)}`}>
                       {authority.department}
                     </span>
@@ -422,7 +422,7 @@ export function Academics({ childId }: AcademicsProps) {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-700">
+                <div className="pt-4 mt-4 border-t border-neutral-200 dark:border-neutral-700">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-neutral-600 dark:text-neutral-500">Experience</span>
                     <span className="font-medium text-neutral-900 dark:text-white">{authority.experience}</span>
@@ -434,32 +434,32 @@ export function Academics({ childId }: AcademicsProps) {
 
           {/* Authority Detail Modal */}
           {selectedAuthority && (
-            <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
               <div className="bg-white dark:bg-neutral-800 rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-start gap-4 mb-6">
                   <img 
                     src={selectedAuthority.avatar} 
                     alt={selectedAuthority.name}
-                    className="w-20 h-20 rounded-full object-cover"
+                    className="object-cover w-20 h-20 rounded-full"
                   />
                   <div className="flex-1">
                     <h2 className="text-2xl font-semibold text-neutral-900 dark:text-white">{selectedAuthority.name}</h2>
-                    <p className="text-neutral-600 dark:text-neutral-500 mt-1">{selectedAuthority.position}</p>
+                    <p className="mt-1 text-neutral-600 dark:text-neutral-500">{selectedAuthority.position}</p>
                     <span className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-medium ${getDepartmentColor(selectedAuthority.department)}`}>
                       {selectedAuthority.department}
                     </span>
                   </div>
                   <button 
                     onClick={() => setSelectedAuthority(null)}
-                    className="p-2 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg transition-colors"
+                    className="p-2 transition-colors rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700"
                   >
                     <X className="w-5 h-5 text-neutral-600 dark:text-neutral-500" />
                   </button>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-4">
-                    <h3 className="font-semibold text-neutral-900 dark:text-white mb-3">Contact Information</h3>
+                  <div className="p-4 bg-neutral-50 dark:bg-neutral-900 rounded-xl">
+                    <h3 className="mb-3 font-semibold text-neutral-900 dark:text-white">Contact Information</h3>
                     <div className="space-y-2">
                       <div className="flex items-center gap-3">
                         <Mail className="w-5 h-5 text-neutral-400" />
@@ -476,32 +476,32 @@ export function Academics({ childId }: AcademicsProps) {
                     </div>
                   </div>
 
-                  <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-4">
-                    <h3 className="font-semibold text-neutral-900 dark:text-white mb-3">Professional Details</h3>
+                  <div className="p-4 bg-neutral-50 dark:bg-neutral-900 rounded-xl">
+                    <h3 className="mb-3 font-semibold text-neutral-900 dark:text-white">Professional Details</h3>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <p className="text-xs text-neutral-500 dark:text-neutral-400">Experience</p>
-                        <p className="text-sm font-medium text-neutral-900 dark:text-white mt-1">{selectedAuthority.experience}</p>
+                        <p className="mt-1 text-sm font-medium text-neutral-900 dark:text-white">{selectedAuthority.experience}</p>
                       </div>
                       <div>
                         <p className="text-xs text-neutral-500 dark:text-neutral-400">Department</p>
-                        <p className="text-sm font-medium text-neutral-900 dark:text-white mt-1">{selectedAuthority.department}</p>
+                        <p className="mt-1 text-sm font-medium text-neutral-900 dark:text-white">{selectedAuthority.department}</p>
                       </div>
                     </div>
                     <div className="mt-3">
                       <p className="text-xs text-neutral-500 dark:text-neutral-400">Qualifications</p>
-                      <p className="text-sm font-medium text-neutral-900 dark:text-white mt-1">{selectedAuthority.qualifications}</p>
+                      <p className="mt-1 text-sm font-medium text-neutral-900 dark:text-white">{selectedAuthority.qualifications}</p>
                     </div>
                   </div>
 
                   <div className="flex gap-3">
-                    <button className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+                    <button className="flex items-center justify-center flex-1 gap-2 px-4 py-3 font-medium text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700">
                       <MessageSquare className="w-4 h-4" />
                       Send Message
                     </button>
                     <button 
                       onClick={() => setSelectedAuthority(null)}
-                      className="px-4 py-3 border border-neutral-200 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 rounded-lg font-medium hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-colors"
+                      className="px-4 py-3 font-medium transition-colors border rounded-lg border-neutral-200 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700"
                     >
                       Close
                     </button>
