@@ -1,3 +1,12 @@
 node_modules
 dist
 .env
+
+# Database backups and dumps: never commit (Development Plan 26.1)
+schema.sql
+data.sql
+*.dump
+*.backup
+backups/
+DSE-backup-*/
+DSE-backup-*.zip
